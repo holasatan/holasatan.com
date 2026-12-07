@@ -37,3 +37,19 @@
   for (var k = 0; k < tiras.length; k++) tiras[k].textContent = txt;
 
 })();
+
+// Spotify: el iframe solo se crea cuando alguien pulsa (RGPD: nada de terceros sin permiso)
+(function () {
+  var box = document.getElementById("spotify");
+  if (!box) return;
+  box.querySelector(".musica__play").addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = box.getAttribute("data-src");
+    f.title = "Lista de hola satán en Spotify";
+    f.loading = "lazy";
+    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    box.innerHTML = "";
+    box.classList.add("on");
+    box.appendChild(f);
+  });
+})();

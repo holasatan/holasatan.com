@@ -191,3 +191,16 @@ body::after {
   body::after, .strip__track { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---- música: Spotify solo se carga al pulsar (sin cookies de terceros por defecto) ---- */
+.musica { padding: 0 var(--pad) clamp(64px, 10vw, 120px); }
+.musica__t { margin: 0 0 clamp(24px, 4vw, 40px); font: 400 clamp(56px, 10vw, 140px)/.8 var(--g); color: var(--rojo); }
+.musica__box { max-width: 720px; min-height: 352px; display: grid; place-content: center; gap: 18px; text-align: center; border: 1px solid #2a0003; background: #050505; }
+.musica__box iframe { display: block; width: 100%; height: 352px; border: 0; }
+.musica__box.on { display: block; border: 0; background: none; }
+.musica__play { display: grid; justify-items: center; gap: 14px; margin: 0 auto; padding: 16px 24px; background: none; border: 0; color: var(--hueso); font: 400 26px/1 var(--g); cursor: pointer; }
+.musica__play img { width: 64px; height: auto; transition: transform .2s steps(3); }
+.musica__play:hover { color: var(--rojo); }
+.musica__play:hover img { transform: rotate(180deg); }
+.musica__nota { margin: 0; padding: 0 20px; font-size: 14px; color: var(--ceniza); }
+.musica__nota a { text-decoration: underline; padding: 12px 0; }
