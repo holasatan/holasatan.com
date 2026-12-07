@@ -197,7 +197,7 @@ body::after {
 .radio {
   position: fixed; right: 16px; bottom: 16px; z-index: 80;
   display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
-  width: min(340px, calc(100vw - 24px));
+  width: min(380px, calc(100vw - 24px));
   pointer-events: none;                 /* la caja no tapa clics; solo el panel y la pestaña */
 }
 .radio__panel, .radio__tab { pointer-events: auto; }
