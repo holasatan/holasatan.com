@@ -3,41 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HOLA SATÁN · Ropa para gente con mal fario</title>
-  <meta name="description" content="HOLA SATÁN: ropa alternativa oscura, gótica y con humor negro castizo. Camisetas, sudaderas y totes. Glitch the system, fall for the void.">
-
-  <!-- Fase 1: holasatan.com solo empuja a la tienda. En fase 2 este archivo será la landing. -->
-  <meta http-equiv="refresh" content="0; url=https://www.latostadora.com/shop/holasatan/">
+  <title>hola satán</title>
+  <meta name="description" content="Ropa alternativa con diseños propios, impresa bajo demanda.">
   <link rel="canonical" href="https://holasatan.com/">
-
-  <!-- Previsualización al compartir el enlace (WhatsApp, Telegram, redes) -->
+  <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://holasatan.com/">
-  <meta property="og:title" content="HOLA SATÁN">
-  <meta property="og:description" content="Glitch the system, fall for the void.">
-  <meta name="theme-color" content="#000000">
-
-  <script>
-    // Redirección inmediata, sin dejar holasatan.com en el historial del botón "atrás".
-    location.replace("https://www.latostadora.com/shop/holasatan/");
-  </script>
-
-  <style>
-    html, body { margin: 0; height: 100%; background: #000; color: #e8e2d6; }
-    body {
-      display: grid; place-items: center; text-align: center;
-      font-family: Georgia, "Times New Roman", serif; letter-spacing: .04em;
-    }
-    h1 { font-size: clamp(2rem, 8vw, 4.5rem); margin: 0 0 .3em; font-weight: 400; }
-    p { margin: .4em 0; opacity: .8; }
-    a { color: #c1121f; }
-  </style>
+  <meta property="og:title" content="hola satán">
+  <meta property="og:description" content="Ropa alternativa. Diseños propios.">
+  <meta property="og:image" content="https://holasatan.com/media/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/germania-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <header class="top">
+    <a href="#" class="top__logo" aria-label="hola satán"><img src="img/logo-linea.svg" alt="hola satán" width="150" height="45"></a>
+    <nav class="top__nav" aria-label="Enlaces">
+      <a href="#ropa">ropa</a>
+      <a href="https://www.instagram.com/holasatanwear/">instagram</a>
+      <a href="https://www.latostadora.com/shop/holasatan/">tienda ↗</a>
+    </nav>
+  </header>
+
   <main>
-    <h1>HOLA SATÁN</h1>
-    <p>Te estamos llevando a la tienda. Si no pasa nada, es que el Maligno se ha distraído.</p>
-    <p><a href="https://www.latostadora.com/shop/holasatan/">Entra tú, que tienes piernas →</a></p>
+    <section class="hero">
+      <video class="hero__video" src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="hero__text">
+        <h1><img src="img/logo-completo.svg" alt="hola satán" class="hero__logo" width="672" height="426"></h1>
+      </div>
+    </section>
+
+    <div class="strip" aria-hidden="true"></div>
+
+    <section class="intro">
+      <p>Camisetas, sudaderas y bolsas. Diseños propios dibujados a mano. Se imprimen cuando las pides. Lo nuevo se lanza en fechas de mal agüero 🤘</p>
+      <p class="intro__next">próximo drop: <span id="next">walpurgis · 30.04.2027</span></p>
+    </section>
+
+    <section class="shots" aria-label="Fotos">
+      <a href="#d-hs"><img src="media/hs.jpg" alt="Dos personas con pasamontañas y camiseta HS" loading="lazy" width="900" height="900"><span>hs</span></a>
+      <a href="#d-xilo"><img src="media/xilofagia.jpg" alt="Modelo con camiseta Xilofagia, en blanco y negro" loading="lazy" width="800" height="1000"><span>xilofagia</span></a>
+      <a href="#d-rage"><img src="media/rage-of-witch.jpg" alt="Camiseta Rage of Witch, ojos tachados en rojo" loading="lazy" width="900" height="900"><span>rage of witch</span></a>
+      <a href="#d-xilo"><img src="media/xilofagia-espalda.jpg" alt="Espalda de la camiseta Xilofagia con el ataúd" loading="lazy" width="800" height="1000"><span>xilofagia, espalda</span></a>
+    </section>
+
+    <section id="ropa" class="carta" aria-labelledby="carta-t">
+      <h2 id="carta-t" class="carta__t">ropa</h2>
+
+      <div class="carta__cols">
+        <div class="d" id="d-hs">
+          <h3>hola satán</h3>
+          <ul>
+            <li><a href="https://www.latostadora.com/web/hola-satan---hs---sudadera-sin-capucha/5020385">sudadera</a><span>41,90</span></li>
+            <li><a href="https://www.latostadora.com/web/hola-satan---hs---hombre-camiseta-manga-corta/5020370">camiseta hombre</a><span>22,90</span></li>
+            <li><a href="https://www.latostadora.com/web/hola-satan---hs---mujer-camiseta-manga-corta/5020380">camiseta mujer</a><span>22,90</span></li>
+          </ul>
+        </div>
+
+        <div class="d" id="d-xilo">
+          <h3>xilofagia</h3>
+          <ul>
+            <li><a href="https://www.latostadora.com/web/xilofagia---sudadera-unsex-sin-capucha/5048896">sudadera</a><span>41,90</span></li>
+            <li><a href="https://www.latostadora.com/web/xilofagia---hombre-camiseta-manga-larga/5048936">manga larga hombre</a><span>26,90</span></li>
+            <li><a href="https://www.latostadora.com/web/xilofagia---hombre-camiseta-de-tirantes/5048885">tirantes hombre</a><span>23,90</span></li>
+            <li><a href="https://www.latostadora.com/web/xilofagia---mujer-camiseta-manga-corta/5048879">camiseta mujer</a><span>22,90</span></li>
+          </ul>
+        </div>
+
+        <div class="d" id="d-rage">
+          <h3>rage of witch</h3>
+          <ul>
+            <li><a href="https://www.latostadora.com/web/rage-of-witch---mujer-camiseta-manga-corta/5021110">camiseta mujer</a><span>22,90</span></li>
+            <li><a href="https://www.latostadora.com/web/rage-of-witch---bolsa-de-tela-fondo-negro/5020918">bolsa de tela</a><span>16,90</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="carta__nota">Precios en euros. Se paga en LaTostadora.</p>
+    </section>
   </main>
+
+  <footer class="foot">
+    <video class="foot__loop" src="media/loop.mp4" poster="media/loop.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <nav class="foot__nav" aria-label="Pie">
+      <a href="https://www.instagram.com/holasatanwear/">instagram</a>
+      <a href="https://www.latostadora.com/shop/holasatan/">tienda</a>
+    </nav>
+    <p class="foot__fine">hola satán® · albacete · 2027<br>Imprime y envía LaTostadora. Cambios y devoluciones, con ellos.</p>
+  </footer>
+
+  <script src="main.js" defer></script>
 </body>
 </html>

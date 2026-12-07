@@ -1,0 +1,187 @@
+/* hola satán · landing v1
+   Negro, rojo del logo, blanco sucio. Grano siempre encima.
+   El logo es el vector del .ai original (img/*.svg). */
+
+@font-face {
+  font-family: "Germania One";
+  src: url("fonts/germania-one.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --negro: #000;
+  --gris: #141414;
+  --hueso: #dcdcd6;
+  --ceniza: #7a7a75;
+  --rojo: #e30613;          /* rojo exacto del logo */
+  --f: "Helvetica Neue", Helvetica, Arial, sans-serif;           /* texto: neutro, de fotocopia */
+  --g: "Germania One", "Old English Text MT", serif;          /* titulares */
+  --pad: max(4vw, 18px);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--negro);
+  color: var(--hueso);
+  font: 400 17px/1.5 var(--f);
+  overflow-x: clip;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--rojo); color: #000; }
+:focus-visible { outline: 2px solid var(--rojo); outline-offset: 3px; }
+
+/* ---- grano: ruido SVG que salta a 4 fps, como en los vídeos ---- */
+body::after {
+  content: "";
+  position: fixed; inset: -50%;
+  z-index: 90; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .16;
+  mix-blend-mode: overlay;
+  animation: grano 1s steps(4) infinite;
+}
+@keyframes grano {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-7%, 4%); }
+  50%  { transform: translate(5%, -6%); }
+  75%  { transform: translate(-3%, -9%); }
+}
+
+/* ---- cabecera ---- */
+.top {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 18px var(--pad);
+}
+.top__logo { display: block; padding: 6px 0; }
+.top__logo img { width: clamp(110px, 13vw, 150px); height: auto; }
+.top__nav { display: flex; gap: clamp(14px, 2.5vw, 32px); font-size: 15px; }
+.top__nav a:hover { color: var(--rojo); }
+
+/* ---- hero: vídeo a sangre ---- */
+.hero {
+  position: relative;
+  height: min(100svh, 980px);
+  min-height: 560px;
+  overflow: hidden;
+  background: #000 url("media/hero.jpg") center / cover;
+}
+.hero__video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: contrast(1.15) saturate(.85);
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, rgba(0,0,0,.25) 0, rgba(0,0,0,.75) 75%), linear-gradient(180deg, rgba(0,0,0,.5) 0, transparent 20%);
+}
+.hero__text {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-items: center;
+  padding: 90px var(--pad) 40px;
+}
+.hero h1 { margin: 0; }
+.hero__logo { width: min(560px, 78vw); height: auto; max-height: 62svh; filter: drop-shadow(0 0 28px rgba(0,0,0,.65)); }
+
+/* ---- tira: el logo repetido como en el marco del vídeo de Hater Potter ---- */
+.strip {
+  height: 44px;
+  border-block: 1px solid #2a0003;
+  background: #000 url("img/strip.svg") repeat-x 0 50% / auto 26px;
+  animation: tira 18s linear infinite;
+}
+@keyframes tira { to { background-position: -1248.79px 50%; } }   /* 10 × ancho de la tira a 26px de alto */
+
+/* ---- intro ---- */
+.intro {
+  padding: clamp(56px, 10vw, 140px) var(--pad) clamp(48px, 8vw, 110px);
+}
+.intro p:first-child {
+  margin: 0;
+  max-width: 32ch;
+  font-family: var(--g);
+  font-size: clamp(30px, 3.8vw, 54px);
+  line-height: 1.08;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.intro__next { margin: 28px 0 0; color: var(--rojo); font-size: 17px; }
+
+/* ---- fotos reales, a hueso, sin hueco ---- */
+.shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.shots a { position: relative; display: block; overflow: hidden; background: var(--gris); }
+.shots img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(.2) contrast(1.08); transition: filter .2s steps(2); }
+.shots span {
+  position: absolute; left: 12px; bottom: 10px;
+  font-size: 15px; padding: 0 4px;
+  background: #000; color: var(--hueso);
+}
+.shots a:hover img { filter: grayscale(1) contrast(1.4); }
+.shots a:hover span { background: var(--rojo); color: #000; }
+@media (max-width: 900px) {
+  .shots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ---- carta: lista de precios como la pizarra de un bar ---- */
+.carta { padding: clamp(64px, 10vw, 140px) var(--pad) clamp(48px, 8vw, 100px); }
+.carta__t {
+  margin: 0 0 clamp(32px, 5vw, 64px);
+  font: 400 clamp(72px, 15vw, 220px)/.8 var(--g);
+  color: var(--rojo);
+}
+.carta__cols { columns: 2 380px; column-gap: clamp(32px, 6vw, 96px); }
+.d { break-inside: avoid; margin: 0 0 clamp(36px, 4vw, 56px); scroll-margin-top: 24px; }
+.d h3 {
+  margin: 0 0 8px;
+  font: 400 clamp(32px, 3.6vw, 48px)/1 var(--g);
+}
+.d:target h3 { color: var(--rojo); }
+.d ul { list-style: none; margin: 0; padding: 0; }
+.d li {
+  display: flex; align-items: baseline; gap: 10px;
+  font-size: 17px;
+}
+.d li::after { /* puntos de relleno entre prenda y precio */
+  content: ""; order: 2; flex: 1;
+  border-bottom: 2px dotted #3a3a38;
+  transform: translateY(-4px);
+}
+.d li a { order: 1; padding: 6px 0; }
+.d li span { order: 3; color: var(--ceniza); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.d li a { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C30 6 60 9 90 8 S150 5 170 9 S196 11 198 7 L197 14 C170 17 140 13 110 15 S40 17 4 16 Z' fill='%23e30613'/%3E%3C/svg%3E") no-repeat 0 60% / 0% 55%; transition: background-size .18s steps(3); }
+.d li a:hover, .d li a:focus-visible { background-size: 100% 55%; color: #fff; }
+.carta__nota { margin: 8px 0 0; color: var(--ceniza); font-size: 15px; }
+
+/* ---- pie ---- */
+.foot {
+  display: grid; justify-items: center; gap: 22px;
+  padding: 72px var(--pad) 48px;
+  border-top: 1px solid #1d1d1d;
+  text-align: center;
+}
+.foot__loop { width: 200px; height: 200px; object-fit: cover; mix-blend-mode: screen; filter: brightness(.92) contrast(1.35); } /* el negro del vídeo desaparece */
+.foot__nav { display: flex; gap: 28px; font-size: 18px; }
+.foot__nav a:hover { color: var(--rojo); }
+.foot__fine { margin: 0; font-size: 14px; color: var(--ceniza); }
+
+@media (max-width: 560px) {
+  .top { padding-top: 10px; padding-bottom: 10px; }
+  .top__nav { gap: 6px; }
+  .top__nav a { padding: 12px 6px; }              /* zona de toque de 44 px */
+  .top__nav a:first-child { display: none; }
+  .hero { height: 92svh; min-height: 520px; }   /* asoma la tira: se entiende que hay más */
+  .hero::after { background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.6) 0, rgba(0,0,0,.8) 70%); }
+  .hero__logo { width: 86vw; }
+  .d li a { padding: 11px 0; }                    /* filas de 44 px para el dedo */
+  .d li span { align-self: center; }
+  .foot__nav a { padding: 12px 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after, .strip { animation: none; }
+  html { scroll-behavior: auto; }
+}

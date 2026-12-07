@@ -1,0 +1,40 @@
+// HOLA SATÁN · landing
+// Calcula la próxima fecha de drop. Si falla, la página sigue igual.
+(function () {
+  "use strict";
+
+  // mes empieza en 0 (3 = abril)
+  var FIJAS = [
+    { name: "walpurgis", m: 3, d: 30 },
+    { name: "6/6/6", m: 5, d: 6 },
+    { name: "samhain", m: 9, d: 31 }
+  ];
+
+  var t = new Date();
+  var hoy = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  var lista = [];
+
+  FIJAS.forEach(function (f) {
+    var d = new Date(hoy.getFullYear(), f.m, f.d);
+    if (d < hoy) d = new Date(hoy.getFullYear() + 1, f.m, f.d);
+    lista.push({ name: f.name, date: d });
+  });
+
+  // próximo viernes 13
+  for (var i = 0; i < 24; i++) {
+    var v = new Date(hoy.getFullYear(), hoy.getMonth() + i, 13);
+    if (v.getDay() === 5 && v >= hoy) { lista.push({ name: "viernes 13", date: v }); break; }
+  }
+
+  lista.sort(function (a, b) { return a.date - b.date; });
+  var r = lista[0];
+  var dias = Math.round((r.date - hoy) / 86400000);
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  var el = document.getElementById("next");
+  if (el) {
+    el.textContent = r.name + " ·\u00a0" + pad(r.date.getDate()) + "." + pad(r.date.getMonth() + 1) + "." + r.date.getFullYear() +
+      (dias === 0 ? " ·\u00a0hoy" : dias === 1 ? " ·\u00a0mañana" : " ·\u00a0faltan\u00a0" + dias + "\u00a0días");
+  }
+
+})();
