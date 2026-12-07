@@ -192,56 +192,51 @@ body::after {
   html { scroll-behavior: auto; }
 }
 
-/* ---- música: Spotify solo se carga al pulsar (sin cookies de terceros por defecto).
-   Marco rojo con "hola satán" repetido, como en los vídeos. Gira cuando suena. ---- */
-.musica {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
-  grid-template-areas: "txt marco" ". nota";
-  column-gap: clamp(32px, 6vw, 96px); row-gap: 14px; align-items: end;
-  padding: clamp(48px, 8vw, 100px) var(--pad) clamp(72px, 10vw, 140px);
+/* ---- radio: panel flotante con la lista de Spotify. Marco rojo con "hola satán" repetido,
+   como en los vídeos. Abierto en escritorio, plegado en móvil. Al plegar sigue sonando. ---- */
+.radio {
+  position: fixed; right: 16px; bottom: 16px; z-index: 80;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  width: min(340px, calc(100vw - 24px));
+  pointer-events: none;                 /* la caja no tapa clics; solo el panel y la pestaña */
 }
-.musica__txt { grid-area: txt; align-self: center; }
-.musica__t { margin: 0; font: 400 clamp(72px, 15vw, 220px)/.8 var(--g); color: var(--rojo); }
-.musica__sub { margin: 18px 0 0; color: var(--ceniza); font-size: 17px; }
-.marco { grid-area: marco; position: relative; padding: 26px; background: var(--rojo); }
+.radio__panel, .radio__tab { pointer-events: auto; }
+.radio__panel { width: 100%; transition: transform .2s steps(3), opacity .2s steps(3); }
+.radio:not(.open) .radio__panel { position: absolute; bottom: 0; right: 0; transform: translateY(24px); opacity: 0; visibility: hidden; pointer-events: none; }
+.radio:not(.open) .radio__panel * { pointer-events: none; }
+.radio__tab {
+  display: flex; align-items: center; gap: 10px; min-height: 48px;
+  padding: 8px 16px 8px 12px; border: 0; cursor: pointer;
+  background: #000; color: var(--hueso); box-shadow: inset 0 0 0 2px var(--rojo);
+  font: 400 22px/1 var(--g);
+}
+.radio__tab img { width: 30px; height: auto; transition: transform .24s steps(3); }
+.radio__tab:hover img, .radio__tab:focus-visible img { transform: rotate(180deg); }
+.radio__tab:hover, .radio__tab:focus-visible { background: var(--rojo); color: #000; }
+.radio__x { display: none; font: 400 28px/1 var(--f); }
+.radio.open .radio__x { display: block; }
+.radio.open .radio__lbl, .radio.open .radio__tab img { display: none; }
+.radio.open .radio__tab { padding: 8px 16px; background: var(--rojo); color: #000; }
+
+.marco { position: relative; padding: 20px; background: var(--rojo); box-shadow: 0 12px 40px rgba(0,0,0,.7); }
 .marco__b {
   position: absolute; overflow: hidden; white-space: nowrap;
-  font: 400 17px/26px var(--g); color: #000; user-select: none;
+  font: 400 14px/20px var(--g); color: #000; user-select: none;
 }
-.marco__b i { display: inline-block; font-style: normal; animation: marco 30s linear infinite paused; }
-.marco.on .marco__b i { animation-play-state: running; }
-.marco__b--t { top: 0; left: 26px; right: 26px; height: 26px; }
-.marco__b--b { bottom: 0; left: 26px; right: 26px; height: 26px; transform: rotate(180deg); }
-.marco__b--r { top: 26px; bottom: 26px; right: 0; width: 26px; writing-mode: vertical-rl; }
-.marco__b--l { top: 26px; bottom: 26px; left: 0; width: 26px; writing-mode: vertical-rl; transform: rotate(180deg); }
+.marco__b i { display: inline-block; font-style: normal; animation: marco 40s linear infinite paused; }
+.marco:hover .marco__b i { animation-play-state: running; }
+.marco__b--t { top: 0; left: 20px; right: 20px; height: 20px; }
+.marco__b--b { bottom: 0; left: 20px; right: 20px; height: 20px; transform: rotate(180deg); }
+.marco__b--r { top: 20px; bottom: 20px; right: 0; width: 20px; writing-mode: vertical-rl; }
+.marco__b--l { top: 20px; bottom: 20px; left: 0; width: 20px; writing-mode: vertical-rl; transform: rotate(180deg); }
 .marco__b--r i, .marco__b--l i { animation-name: marco-v; }
 @keyframes marco { to { transform: translateX(-50%); } }
 @keyframes marco-v { to { transform: translateY(-50%); } }
-.musica__box { position: relative; height: 352px; background: #000; }
-.musica__box iframe { display: block; width: 100%; height: 352px; border: 0; }
-.musica__play {
-  position: absolute; inset: 0; width: 100%;
-  display: grid; place-content: center; justify-items: center; gap: 18px;
-  background: #000; border: 0; color: var(--hueso); cursor: pointer;
-  font: 400 clamp(30px, 4vw, 40px)/1 var(--g);
-}
-.musica__play img { width: 96px; height: auto; transition: transform .24s steps(3); }
-.musica__play span { padding: 0 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 C30 6 60 9 90 8 S150 5 170 9 S196 11 198 7 L197 14 C170 17 140 13 110 15 S40 17 4 16 Z' fill='%23e30613'/%3E%3C/svg%3E") no-repeat 0 60% / 0% 60%; transition: background-size .18s steps(3); }
-.musica__play:hover span, .musica__play:focus-visible span { background-size: 100% 60%; color: #fff; }
-.musica__play:hover img, .musica__play:focus-visible img { transform: rotate(180deg); }
-.musica__nota { grid-area: nota; margin: 0; font-size: 14px; color: var(--ceniza); }
-.musica__nota a { display: inline-block; padding: 12px 0; white-space: nowrap; text-decoration: underline; color: var(--hueso); }
-.musica__nota a:hover { color: var(--rojo); }
+.radio__box { height: 352px; background: #000; }
+.radio__box iframe { display: block; width: 100%; height: 352px; border: 0; }
 
-@media (max-width: 900px) {
-  .musica { grid-template-columns: minmax(0, 1fr); grid-template-areas: "txt" "marco" "nota"; row-gap: 0; }
-  .musica__txt { margin-bottom: clamp(28px, 5vw, 44px); }
-  .musica__nota { margin-top: 6px; }
-}
 @media (max-width: 560px) {
-  .marco { padding: 22px; }
-  .marco__b { font-size: 15px; line-height: 22px; }
-  .marco__b--t, .marco__b--b { height: 22px; left: 22px; right: 22px; }
-  .marco__b--r, .marco__b--l { width: 22px; top: 22px; bottom: 22px; }
+  .radio { right: 12px; bottom: 12px; }
+  .radio__box, .radio__box iframe { height: min(352px, calc(100svh - 160px)); }
 }
-@media (prefers-reduced-motion: reduce) { .marco__b i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .marco__b i { animation: none; } .radio__panel { transition: none; } }

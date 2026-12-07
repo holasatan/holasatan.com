@@ -38,24 +38,38 @@
 
 })();
 
-// Spotify: el iframe solo se crea cuando alguien pulsa (RGPD: nada de terceros sin permiso)
+// Radio flotante: Spotify con la lista visible. Abierta en escritorio, plegada en móvil.
+// Plegar no corta la música: el iframe sigue vivo, solo se oculta.
 (function () {
-  var marco = document.getElementById("marco");
+  var radio = document.getElementById("radio");
+  if (!radio) return;
   var box = document.getElementById("spotify");
-  if (!marco || !box) return;
+  var tab = radio.querySelector(".radio__tab");
+  var marco = document.getElementById("marco");
 
-  // marco: "hola satán" repetido; dos copias iguales para que el bucle no salte
   var t = new Array(25).join("hola satán · ");
   var bs = marco.querySelectorAll(".marco__b");
   for (var i = 0; i < bs.length; i++) bs[i].innerHTML = "<i>" + t + t + "</i>";
 
-  box.querySelector(".musica__play").addEventListener("click", function () {
+  function cargar() {
+    if (box.firstChild) return;
     var f = document.createElement("iframe");
-    f.src = box.getAttribute("data-src");
+    f.src = radio.getAttribute("data-src");
     f.title = "Lista de hola satán en Spotify";
     f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    box.innerHTML = "";
     box.appendChild(f);
-    marco.classList.add("on");
-  });
+  }
+  function abrir(si) {
+    if (si) cargar();
+    radio.classList.toggle("open", si);
+    tab.setAttribute("aria-expanded", si ? "true" : "false");
+    tab.setAttribute("aria-label", si ? "Plegar la lista" : "Abrir la lista de música");
+    try { localStorage.setItem("hs-radio", si ? "1" : "0"); } catch (e) {}
+  }
+
+  var guardado = null;
+  try { guardado = localStorage.getItem("hs-radio"); } catch (e) {}
+  var movil = window.matchMedia("(max-width: 700px)").matches;
+  abrir(guardado ? guardado === "1" && !movil : !movil);
+  tab.addEventListener("click", function () { abrir(!radio.classList.contains("open")); });
 })();

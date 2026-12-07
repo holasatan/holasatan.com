@@ -85,22 +85,6 @@
 
       <p class="carta__nota">Precios en euros. Se paga en LaTostadora.</p>
     </section>
-    <section class="musica" aria-labelledby="musica-t">
-      <div class="musica__txt">
-        <h2 id="musica-t" class="musica__t">música</h2>
-        <p class="musica__sub">La lista de la casa. Se va llenando.</p>
-      </div>
-      <div class="marco" id="marco">
-        <span class="marco__b marco__b--t" aria-hidden="true"></span>
-        <span class="marco__b marco__b--r" aria-hidden="true"></span>
-        <span class="marco__b marco__b--b" aria-hidden="true"></span>
-        <span class="marco__b marco__b--l" aria-hidden="true"></span>
-        <div class="musica__box" id="spotify" data-src="https://open.spotify.com/embed/playlist/7ylhI6eKejdkmf77fwmofp?theme=0">
-          <button class="musica__play" type="button"><img src="img/simbolo-sin-r.svg" alt="" width="96" height="92"><span>pulsa y que suene</span></button>
-        </div>
-      </div>
-      <p class="musica__nota">Carga Spotify y sus cookies. O <a href="https://open.spotify.com/playlist/7ylhI6eKejdkmf77fwmofp">ábrela en Spotify&nbsp;↗</a></p>
-    </section>
   </main>
 
   <footer class="foot">
@@ -111,6 +95,19 @@
     </nav>
     <p class="foot__fine">hola satán® · albacete · 2027<br>Imprime y envía LaTostadora. Cambios y devoluciones, con ellos.</p>
   </footer>
+
+  <aside class="radio" id="radio" aria-label="Lista de música" data-src="https://open.spotify.com/embed/playlist/7ylhI6eKejdkmf77fwmofp?theme=0">
+    <div class="radio__panel" id="radio-panel">
+      <div class="marco" id="marco">
+        <span class="marco__b marco__b--t" aria-hidden="true"></span>
+        <span class="marco__b marco__b--r" aria-hidden="true"></span>
+        <span class="marco__b marco__b--b" aria-hidden="true"></span>
+        <span class="marco__b marco__b--l" aria-hidden="true"></span>
+        <div class="radio__box" id="spotify"></div>
+      </div>
+    </div>
+    <button class="radio__tab" type="button" aria-expanded="false" aria-controls="radio-panel"><img src="img/simbolo-sin-r.svg" alt="" width="30" height="29"><span class="radio__lbl">música</span><span class="radio__x" aria-hidden="true">×</span></button>
+  </aside>
 
   <script src="main.js" defer></script>
 </body>
