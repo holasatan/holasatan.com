@@ -31,10 +31,9 @@
   var dias = Math.round((r.date - hoy) / 86400000);
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
 
-  var el = document.getElementById("next");
-  if (el) {
-    el.textContent = r.name + " ·\u00a0" + pad(r.date.getDate()) + "." + pad(r.date.getMonth() + 1) + "." + r.date.getFullYear() +
-      (dias === 0 ? " ·\u00a0hoy" : dias === 1 ? " ·\u00a0mañana" : " ·\u00a0faltan\u00a0" + dias + "\u00a0días");
-  }
+  var txt = "próximo drop · " + r.name + " · " + pad(r.date.getDate()) + "." + pad(r.date.getMonth() + 1) + "." + r.date.getFullYear() +
+    (dias === 0 ? " · hoy" : dias === 1 ? " · mañana" : " · faltan " + dias + " días");
+  var tiras = document.querySelectorAll(".strip__t");
+  for (var k = 0; k < tiras.length; k++) tiras[k].textContent = txt;
 
 })();
