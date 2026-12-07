@@ -56,9 +56,11 @@ body::after {
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: 18px var(--pad);
 }
+.top__marca { display: flex; align-items: center; gap: 14px; }
+.top__desde { font: 400 17px/1 var(--g); color: var(--ceniza); white-space: nowrap; padding-left: 14px; border-left: 1px solid #3a3a38; }
 .top__logo { display: block; padding: 6px 0; }
 .top__logo img { width: clamp(110px, 13vw, 150px); height: auto; }
-.top__nav { display: flex; gap: clamp(14px, 2.5vw, 32px); font-size: 15px; }
+.top__nav { display: flex; gap: clamp(14px, 2.5vw, 32px); font-size: 15px; white-space: nowrap; }
 .top__nav a:hover { color: var(--rojo); }
 
 /* ---- hero: vídeo a sangre ---- */
@@ -116,6 +118,14 @@ body::after {
   font-weight: 400;
   text-wrap: balance;
 }
+
+/* ---- pill: deja claro desde el principio quién imprime ---- */
+.pill {
+  display: inline-block; margin-top: clamp(22px, 3vw, 32px);
+  padding: 9px 16px; border: 1px solid var(--rojo); border-radius: 999px;
+  font-size: 14px; letter-spacing: .02em; color: var(--hueso);
+}
+.pill:hover, .pill:focus-visible { background: var(--rojo); color: #000; }
 
 /* ---- fotos reales, a hueso, sin hueco ---- */
 .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -179,6 +189,8 @@ body::after {
   .top__nav { gap: 6px; }
   .top__nav a { padding: 12px 6px; }              /* zona de toque de 44 px */
   .top__nav a:first-child { display: none; }
+  .top__marca { gap: 10px; }
+  .top__desde { font-size: 14px; padding-left: 10px; }
   .hero { height: 92svh; min-height: 520px; }   /* asoma la tira: se entiende que hay más */
   .hero::after { background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.6) 0, rgba(0,0,0,.8) 70%); }
   .hero__logo { width: 86vw; }
@@ -186,6 +198,8 @@ body::after {
   .d li span { align-self: center; }
   .foot__nav a { padding: 12px 4px; }
 }
+
+@media (max-width: 359px) { .top__desde { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   body::after, .strip__track { animation: none; }
